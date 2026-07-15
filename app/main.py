@@ -167,7 +167,7 @@ A production-grade RAG system that answers questions **strictly from private dat
 - 🔒 **Context-Only**: If no relevant context, returns "Answer not found"
 
 ### Endpoints:
-- `POST /ingest` - Ingest documents (PDF, DOCX, Markdown, SQL)
+- `POST /ingest` - Ingest documents (PDF, DOCX, Markdown)
 - `POST /query` - Ask questions against the knowledge base
 - `GET /health` - System health check
 
@@ -175,7 +175,6 @@ A production-grade RAG system that answers questions **strictly from private dat
 - PDF files with page-level metadata
 - DOCX files with section extraction
 - Markdown content
-- SQL database query results
         """,
         version=__version__,
         lifespan=lifespan,

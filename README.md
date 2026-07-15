@@ -346,6 +346,5 @@ RAG/
 - FAISS index: `./data/faiss_index/faiss.index`
 - Chunk metadata: `./data/faiss_index/chunks.json`
 - Document metadata: `./data/faiss_index/documents.json`
-- Embedding cache: `./data/documents/embedding_cache/`
 
 All data survives restarts. Delete `./data/` to reset.
