@@ -297,7 +297,7 @@ A production-grade RAG system that answers questions **strictly from private dat
     app.include_router(health_router, tags=["Health"])
     
     # Ingestion router
-    app.include_router(ingest_router, tags=["Ingestion"])
+    app.include_router(ingest_router, prefix="/api", tags=["Ingestion"])
     
     # Query router
     app.include_router(query_router, tags=["Query"])

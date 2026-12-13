@@ -246,7 +246,7 @@ class VectorStoreService:
             return []
         
         k = min(top_k or self._settings.top_k, self._index.ntotal)
-        threshold = similarity_threshold or self._settings.similarity_threshold
+        threshold = similarity_threshold if similarity_threshold is not None else self._settings.similarity_threshold
         
         # Normalize query vector
         query_vector = self._normalize_vector(query_embedding)

@@ -153,26 +153,31 @@ class EmbeddingService:
         return self._client
     
     async def _generate_embedding(self, text: str) -> list[float]:
-        """Generate a deterministic mock embedding using random seeded by text."""
-        import random
-        from typing import cast
-        
-        # Seed random with text to make it deterministic (same text = same vector)
-        h = self._cache._get_hash(text)
-        random.seed(h)
-        
-        dim = self._settings.embedding_dimension
-        vector = [random.uniform(-1.0, 1.0) for _ in range(dim)]
-        
-        # Normalize
-        norm = sum(x * x for x in vector) ** 0.5
-        vector = [x / norm for x in vector]
-        return cast(list[float], vector)
-    
+        """Generate a real embedding via local Ollama /api/embed endpoint."""
+        import httpx
+
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            resp = await client.post(
+                "http://localhost:11434/api/embed",
+                json={"model": self._settings.embedding_model, "input": text},
+            )
+            resp.raise_for_status()
+            return resp.json()["embeddings"][0]
+
     async def _generate_embeddings_batch(self, texts: list[str]) -> list[list[float]]:
-        """Generate mock embeddings for multiple texts."""
-        return [await self._generate_embedding(text) for text in texts]
-    
+        """Generate a batch of real embeddings via local Ollama /api/embed endpoint."""
+        import httpx
+
+        if not texts:
+            return []
+        async with httpx.AsyncClient(timeout=120.0) as client:
+            resp = await client.post(
+                "http://localhost:11434/api/embed",
+                json={"model": self._settings.embedding_model, "input": texts},
+            )
+            resp.raise_for_status()
+            return resp.json()["embeddings"]
+
     async def get_embedding(self, text: str, use_cache: bool = True) -> list[float]:
         """
         Get embedding for text, using cache if available.
